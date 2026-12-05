@@ -9,6 +9,13 @@ npm install
 npm start
 ```
 
+## Testes
+
+```powershell
+npm test                                         # testes gerais (test/)
+node --test seguranca/ps-01-email.test.js        # um ficheiro por política
+```
+
 ## Endpoints
 
 | Método | Rota | Descrição |
