@@ -1,0 +1,17 @@
+# Regras de análise estática do grupo Família Alameda.
+# Política: PS-03 (prevenção de injeção SQL), regra 2.
+
+rules:
+  - id: ps-03-sql-por-concatenacao
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      PS-03: consulta SQL construida por concatenacao ou interpolacao de
+      strings. Usar consulta parametrizada (texto fixo com ? e os valores
+      passados em separado).
+    patterns:
+      - pattern-either:
+          # "SELECT ... id = " + req.params.id   (src/routes/encomendas.js)
+          - pattern: $DB.query("..." + $X, ...)
+          # `SELECT ... id = ${req.utilizador.sub}`   (src/routes/utilizadores.js)
+          - pattern: $DB.query(`...${$X}...`, ...)
